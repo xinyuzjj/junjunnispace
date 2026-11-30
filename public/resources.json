@@ -1,7 +1,7 @@
 [
   {
     "id": "87",
-    "title": "每天拥有一款高质量开源项目-第七十四期：Mister Download Manager",
+    "title": "每天拥有一款高质量开源项目-第八十九期：Mister Download Manager",
     "desc": "纯 Rust 写的开源下载管理器，IDM 替代品：浏览器扩展接管下载、多线程加速，支持 YouTube / m3u8 / 磁力 / BT 与 Debrid 直链，Windows / macOS / Linux 全平台，v0.5.2 含安装版与免安装版",
     "quarkLink": "https://pan.quark.cn/s/182f82edd2de",
     "tags": [
@@ -12,8 +12,8 @@
     ]
   },
   {
-    "id": "86",
-    "title": "每天拥有一款高质量开源项目-第七十三期：鸽子下载 GeZi",
+    "id": "88",
+    "title": "每天拥有一款高质量开源项目-第九十期：鸽子下载 GeZi",
     "desc": "Windows 上的四网盘下载器，支持夸克 / UC / 阿里云盘 / 迅雷云盘，可解析分享链接、免转存直链、多连接并发、边下边播与断点续传，v2.4.4 解压即用",
     "quarkLink": "https://pan.quark.cn/s/8356aeaf8097",
     "tags": [
