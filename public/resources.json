@@ -9,7 +9,8 @@
       "下载工具",
       "PC",
       "开源"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1R8pqMZszWP9MYLaYIoQrLw?pwd=ggyw"
   },
   {
     "id": "88",
@@ -21,7 +22,8 @@
       "下载工具",
       "网盘",
       "PC"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1Q0mD_6h8ov8MluOzE90QAg?pwd=o9cm"
   },
   {
     "id": "76",
@@ -760,7 +762,8 @@
     "quarkLink": " https://pan.quark.cn/s/f37e871cbca0?pwd=1QFD",
     "tags": [
       "github"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1zYBIpLs9Gik1EConOu6-zQ?pwd=r4tv"
   },
   {
     "id": "72",
@@ -812,7 +815,7 @@
     "title": "Ghost Downloader 3 v4.2.5 跨平台下载管理器",
     "desc": "AI 加持的跨平台多线程并发下载器，基于 Python & Qt 打造，采用 Fluent Design 流畅设计风格界面。支持 HTTP/HTTPS、FTP、磁力链接(BT)、HTTP3/QUIC 等多协议，多线程分段加速、断点续传、批量链接导入与任务管理。已打包：Windows 安装版/便携版、macOS arm64/x86_64 dmg、Android arm64 apk。",
     "quarkLink": "https://pan.quark.cn/s/cfac367051b9",
-    "baiduLink": "",
+    "baiduLink": "https://pan.baidu.com/s/1ERTTCwwQA1mgXR8iyiHIyA?pwd=lufu",
     "tags": [
       "下载工具",
       "多线程",
@@ -829,7 +832,7 @@
     "title": "MangoDisk v1.0.2 磁盘清理与空间分析工具",
     "desc": "安全第一的磁盘清理与空间分析工具（Windows / macOS），基于 Rust + Tauri 打造。支持重复文件查找、大文件清理、应用卸载，并用 Treemap 可视化磁盘占用。已打包：Windows 安装版 / 命令行版、macOS dmg / 命令行 tar 包。",
     "quarkLink": "https://pan.quark.cn/s/8d99933c31e9",
-    "baiduLink": "",
+    "baiduLink": "https://pan.baidu.com/s/1PBk7kogTx9Ct-QuZ3QlHWQ?pwd=7q46",
     "tags": [
       "磁盘清理",
       "空间分析",
@@ -855,14 +858,15 @@
       "iOS",
       "开源",
       "Cmbok"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1zROrIbBOZOm29m0Ypnl28g?pwd=d1j7"
   },
   {
     "id": "81",
     "title": "JunLive v1.2.5 多平台直播聚合客户端",
     "desc": "「把七个直播平台装进同一个窗口」。开源跨平台直播客户端（Tauri 2 + Rust + Vue 3），聚合斗鱼 / 虎牙 / B站 / 抖音 / YouTube / SOOP / Twitch，顶栏一键切换。七个平台的弹幕全部自建通道（不是 iframe 转发），可调透明度 / 字号 / 速度 / 显示区域 / 屏蔽词；内置本地流代理，解决国内平台的 Referer / Cookie 防盗链与跨域限制。另有跨平台关注列表（按在播状态排序）、同画质多 CDN 线路测速切换、无边框全屏与自绘标题栏。已打包：Windows 安装版（exe / msi）、macOS（Intel / Apple Silicon dmg）、Linux（AppImage / deb / rpm）、安卓 apk（arm64，侧载安装）。",
     "quarkLink": "https://pan.quark.cn/s/9361e4342c4b",
-    "baiduLink": "",
+    "baiduLink": "https://pan.baidu.com/s/1GMd-LlkuEkZCyxuzKqLD9A?pwd=epwr",
     "tags": [
       "直播",
       "直播聚合",
@@ -911,7 +915,8 @@
       "PC",
       "Mac",
       "Linux"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1Dl3VzGJNp9pmiW45awER8w?pwd=6t2u"
   },
   {
     "id": "84",
@@ -924,7 +929,8 @@
       "PC",
       "Mac",
       "Linux"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/17QizPirVoz4hTLJ9s2NdbA?pwd=9qiq"
   },
   {
     "id": "85",
@@ -937,6 +943,7 @@
       "PC",
       "Mac",
       "Linux"
-    ]
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1wkkJXXS7b8P-WeJu9Jar8g?pwd=31pa"
   }
 ]
