@@ -243,21 +243,9 @@ export default function VideoPage() {
             >
               游戏库 ↗
             </Link>
-            <Link
-              href="/gh-search"
-              className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine-light text-pine-deep border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-white transition-colors"
-            >
-              找项目 ↗
-            </Link>
             <span className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine text-white border-2 border-ink shadow-hard-xs whitespace-nowrap">
               交易教学
             </span>
-            <Link
-              href="/hackathon"
-              className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine-light text-pine-deep border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-white transition-colors"
-            >
-              黑客松 ↗
-            </Link>
             <a
               href="https://github.com/xinyuzjj"
               target="_blank"

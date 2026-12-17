@@ -13,26 +13,6 @@ interface Resource {
   tags?: string[];
 }
 
-interface Project {
-  name: string;
-  description: string;
-  url: string;
-  language: string;
-  stars: number;
-  emoji: string;
-  icon: string;
-  /** 重点项目：在开源项目区顶部用大卡片 + 详细介绍呈现 */
-  featured?: boolean;
-  /** 一句话定位 */
-  tagline?: string;
-  /** 版本号 */
-  version?: string;
-  /** 技术栈 / 平台 */
-  stack?: string;
-  /** 亮点清单 */
-  highlights?: string[];
-}
-
 interface Game {
   id: string;
   name: string;
@@ -291,15 +271,6 @@ function WechatGlyph({ className }: { className?: string }) {
   );
 }
 
-/** 放大镜图标（找项目入口用） */
-function SearchGlyph({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-    </svg>
-  );
-}
-
 /** 游戏卡：16:10 封面 + 角标，标题在封面下方，底部虚线行 */
 function GameCard({ game }: { game: Game }) {
   const hasCover = !!game.coverImage?.startsWith('http');
@@ -428,100 +399,10 @@ function Ticket({ item, featured }: { item: Resource; featured: boolean }) {
   );
 }
 
-/** 开源项目卡：顶部图标 + ↗，名称，语言 */
-function ProjectCard({ p }: { p: Project }) {
-  const [iconOk, setIconOk] = useState(true);
-  return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="bg-white border-2 border-ink rounded-[10px] shadow-hard-sm px-3.5 py-4 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-xs"
-    >
-      <div className="flex items-center justify-between mb-3">
-        <span className="grid place-items-center w-[30px] h-[30px] rounded-md border-[1.5px] border-ink bg-paper overflow-hidden shrink-0">
-          {p.icon && iconOk ? (
-            <img src={p.icon} alt="" className="w-full h-full object-cover" loading="lazy" onError={() => setIconOk(false)} />
-          ) : (
-            <span className="text-[15px] leading-none">{p.emoji}</span>
-          )}
-        </span>
-        <span className="font-bold text-pine-deep">↗</span>
-      </div>
-      <h3 className="text-sm font-extrabold leading-[1.5] mb-2 break-words">{p.name}</h3>
-      <p className="font-mono text-[11px] leading-[1.5] text-moss flex items-center gap-1.5 flex-wrap">
-        <span className="inline-block w-1.5 h-1.5 rounded-full bg-pine shrink-0" />
-        {p.language}
-        {p.stars > 0 && <span className="text-pine-deep font-bold">· ★{p.stars}</span>}
-      </p>
-    </a>
-  );
-}
-
-/** 重点项目卡：大卡片 + 详细介绍（定位 / 正文 / 亮点清单 / 版本 / 技术栈） */
-function FeaturedProjectCard({ p }: { p: Project }) {
-  const [iconOk, setIconOk] = useState(true);
-  return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col bg-white border-2 border-ink rounded-[12px] shadow-hard px-5 py-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
-    >
-      {/* 头部：图标 + 名称 + 版本 + 一句话定位 */}
-      <div className="flex items-start gap-3.5 mb-3.5">
-        <span className="grid place-items-center w-12 h-12 rounded-xl border-2 border-ink bg-paper overflow-hidden shrink-0">
-          {p.icon && iconOk ? (
-            <img src={p.icon} alt="" className="w-full h-full object-cover" loading="lazy" onError={() => setIconOk(false)} />
-          ) : (
-            <span className="text-[22px] leading-none">{p.emoji}</span>
-          )}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-[17px] font-black tracking-tight break-words">{p.name}</h3>
-            {p.version && (
-              <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light rounded-full px-2 py-[2px]">
-                {p.version}
-              </span>
-            )}
-          </div>
-          {p.tagline && <p className="text-[12px] font-bold text-pine mt-1">{p.tagline}</p>}
-        </div>
-        <span className="font-bold text-pine-deep group-hover:text-ink transition-colors shrink-0">↗</span>
-      </div>
-
-      {/* 详细介绍 */}
-      <p className="text-[12.5px] leading-[1.75] text-moss mb-4">{p.description}</p>
-
-      {/* 亮点清单 */}
-      {p.highlights && p.highlights.length > 0 && (
-        <ul className="flex flex-col gap-2 mb-4">
-          {p.highlights.map(h => (
-            <li key={h} className="flex items-start gap-2 text-[12px] leading-[1.6] text-ink">
-              <span className="mt-[6px] inline-block w-1.5 h-1.5 rounded-full bg-pine shrink-0" />
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {/* 底部：技术栈 + 语言与星标 */}
-      <div className="mt-auto pt-3 border-t border-dashed border-sage flex items-center justify-between gap-2 flex-wrap">
-        <span className="font-mono text-[11px] text-moss">{p.stack || p.language}</span>
-        <span className="font-mono text-[11px] text-pine-deep font-bold">
-          {p.language}{p.stars > 0 ? ` · ★${p.stars}` : ''}
-        </span>
-      </div>
-    </a>
-  );
-}
-
 /* ======================== 主页面 ======================== */
 
 export default function HomePage() {
   const [resources, setResources] = useState<Resource[]>([]);
-  const [projects, setProjects] = useState<Project[]>([]);
   const [games, setGames] = useState<Game[]>([]);
   const [gameTotal, setGameTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -656,12 +537,10 @@ export default function HomePage() {
   useEffect(() => {
     Promise.all([
       fetch('/resources.json').then(res => res.json()).catch(() => []),
-      fetch('/github-projects.json').then(res => res.json()).catch(() => []),
       fetch('/game-resources.json').then(res => res.json()).catch(() => null),
     ])
-      .then(([resourcesData, projectsData, gameData]) => {
+      .then(([resourcesData, gameData]) => {
         setResources(Array.isArray(resourcesData) ? resourcesData : []);
-        setProjects(Array.isArray(projectsData) ? projectsData : []);
         const gamesData: Game[] = gameData?.resources || [];
         setGameTotal(typeof gameData?.count === 'number' ? gameData.count : gamesData.length);
         // 取有封面图的游戏，优先展示，最多12个
@@ -711,31 +590,14 @@ export default function HomePage() {
                 游戏库 ↗
               </Link>
               <Link
-                href="/gh-search"
-                title="用大白话搜 GitHub 项目 · TypeSafe 语义排序"
-                className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine-light text-pine-deep border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-white transition-colors"
-              >
-                找项目 ↗
-              </Link>
-              <Link
                 href="/video"
                 title="交易教学视频合集 · 系统化交易课程在线播放"
                 className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine-light text-pine-deep border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-white transition-colors"
               >
                 交易教学 ↗
               </Link>
-              <Link
-                href="/hackathon"
-                title="AI 黑客松参加历史 · 参赛项目记录"
-                className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine-light text-pine-deep border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-white transition-colors"
-              >
-                黑客松 ↗
-              </Link>
               <a href="#resources" className="hidden md:inline-block px-3 py-2 rounded-lg border-2 border-transparent hover:bg-paper transition-colors">
                 最新资源
-              </a>
-              <a href="#projects" className="hidden md:inline-block px-3 py-2 rounded-lg border-2 border-transparent hover:bg-paper transition-colors">
-                开源项目
               </a>
               <a
                 href="https://github.com/xinyuzjj"
@@ -799,10 +661,6 @@ export default function HomePage() {
                 <li className="flex justify-between border-t border-dashed border-sage pt-2 pb-1">
                   <span>实用工具</span>
                   <span className="text-pine-deep font-bold">{loading ? '—' : `${resources.length} 条`}</span>
-                </li>
-                <li className="flex justify-between border-t border-dashed border-sage pt-2 pb-1">
-                  <span>开源项目</span>
-                  <span className="text-pine-deep font-bold">{loading ? '—' : `${projects.length} 个`}</span>
                 </li>
               </ul>
             </aside>
@@ -879,134 +737,38 @@ export default function HomePage() {
           </p>
         </section>
 
-        {/* ========== TypeSafe GitHub 项目搜索器入口 ========== */}
-        <Link
-          href="/gh-search"
-          className="group mb-9 flex items-center gap-3.5 bg-white border-2 border-ink rounded-[12px] shadow-hard px-4 py-4 md:px-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
+      {/* ========== 交易教学入口 ========== */}
+      <div className="mb-9">
+      <Link
+      href="/video"
+          className="group flex items-center gap-3.5 bg-white border-2 border-ink rounded-[12px] shadow-hard px-4 py-4 md:px-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
         >
           <span className="grid place-items-center w-[42px] h-[42px] rounded-xl border-2 border-ink bg-pine text-white shrink-0">
-            <SearchGlyph className="w-5 h-5" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-2 flex-wrap">
-              <span className="text-[15px] md:text-[16px] font-black tracking-tight break-words">
-                GitHub 项目搜索器
-              </span>
-              <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light border border-sage rounded-full px-2 py-[2px] whitespace-nowrap">
-                TypeSafe 语义排序
-              </span>
-            </span>
-            <span className="block text-[11px] md:text-[12px] font-bold text-pine mt-1 leading-[1.6]">
-              用一句人话描述你要什么 —— GitHub 负责找得到，TypeSafe 负责挑得对
-            </span>
-          </span>
-          <span className="hidden sm:inline-block font-mono text-[11px] font-bold text-moss group-hover:text-pine-deep transition-colors shrink-0">
-            去搜一个 →
-          </span>
-        </Link>
-
-        {/* ========== SMC 交易策略终端入口 ========== */}
-        <Link
-          href="/smc/"
-          className="group mb-9 flex items-center gap-3.5 bg-white border-2 border-ink rounded-[12px] shadow-hard px-4 py-4 md:px-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
-        >
-          <span className="grid place-items-center w-[42px] h-[42px] rounded-xl border-2 border-ink bg-pine text-white shrink-0">
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-              <path d="M4 19h16" strokeLinecap="round" />
-              <rect x="5.5" y="9" width="3" height="7" rx="0.6" fill="currentColor" stroke="none" />
-              <path d="M7 6.5v5M7 16v2.5" strokeLinecap="round" />
-              <rect x="10.8" y="12" width="3" height="6" rx="0.6" fill="currentColor" stroke="none" />
-              <path d="M12.3 9.5V12M12.3 18v1.5" strokeLinecap="round" />
-              <rect x="16.1" y="6" width="3" height="9" rx="0.6" fill="currentColor" stroke="none" />
-              <path d="M17.6 3.5V6M17.6 15v3" strokeLinecap="round" />
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l11-6.5-11-6.5z" />
             </svg>
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-2 flex-wrap">
               <span className="text-[15px] md:text-[16px] font-black tracking-tight break-words">
-                SMC 交易策略终端
+                交易教学视频
               </span>
               <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light border border-sage rounded-full px-2 py-[2px] whitespace-nowrap">
-                ETH/USDT · 15M
-              </span>
-              <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light border border-sage rounded-full px-2 py-[2px] whitespace-nowrap">
-                7×24 运行中
+                视频合集 · 持续更新
               </span>
             </span>
             <span className="block text-[11px] md:text-[12px] font-bold text-pine mt-1 leading-[1.6]">
-              外部/内部双仓 · OTE 或 OB 自动进场 · 前高自动止盈
+              多套系统化交易课程 · 在线播放 · 永久免费
             </span>
             <span className="block text-[11px] md:text-[12px] text-moss mt-0.5 leading-[1.6]">
-              引擎跑在 Botkeep 容器里 —— 关掉页面机器人照样跑
+              还有更多教学翻译视频在 B 站
             </span>
           </span>
-          <span className="hidden sm:inline-block font-mono text-[11px] font-bold text-moss group-hover:text-pine-deep transition-colors shrink-0">
-            进入终端 →
+          <span className="hidden md:inline-block font-mono text-[11px] font-bold text-moss group-hover:text-pine-deep transition-colors shrink-0">
+            去看课程 →
           </span>
         </Link>
-
-        {/* ========== 交易教学 / 黑客松 入口 ========== */}
-        <div className="grid sm:grid-cols-2 gap-4 mb-9">
-          <Link
-            href="/video"
-            className="group flex items-center gap-3.5 bg-white border-2 border-ink rounded-[12px] shadow-hard px-4 py-4 md:px-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
-          >
-            <span className="grid place-items-center w-[42px] h-[42px] rounded-xl border-2 border-ink bg-pine text-white shrink-0">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5.5v13l11-6.5-11-6.5z" />
-              </svg>
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 flex-wrap">
-                <span className="text-[15px] md:text-[16px] font-black tracking-tight break-words">
-                  交易教学视频
-                </span>
-                <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light border border-sage rounded-full px-2 py-[2px] whitespace-nowrap">
-                  视频合集 · 持续更新
-                </span>
-              </span>
-              <span className="block text-[11px] md:text-[12px] font-bold text-pine mt-1 leading-[1.6]">
-                多套系统化交易课程 · 在线播放 · 永久免费
-              </span>
-              <span className="block text-[11px] md:text-[12px] text-moss mt-0.5 leading-[1.6]">
-                还有更多教学翻译视频在 B 站
-              </span>
-            </span>
-            <span className="hidden md:inline-block font-mono text-[11px] font-bold text-moss group-hover:text-pine-deep transition-colors shrink-0">
-              去看课程 →
-            </span>
-          </Link>
-
-          <Link
-            href="/hackathon"
-            className="group flex items-center gap-3.5 bg-white border-2 border-ink rounded-[12px] shadow-hard px-4 py-4 md:px-5 transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm"
-          >
-            <span className="grid place-items-center w-[42px] h-[42px] rounded-xl border-2 border-ink bg-ink text-white shrink-0">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-                <path d="M8.5 8.5L4 12l4.5 3.5M15.5 8.5L20 12l-4.5 3.5M13.5 5l-3 14" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 flex-wrap">
-                <span className="text-[15px] md:text-[16px] font-black tracking-tight break-words">
-                  AI 黑客松
-                </span>
-                <span className="font-mono text-[10px] font-bold text-pine-deep bg-pine-light border border-sage rounded-full px-2 py-[2px] whitespace-nowrap">
-                  参赛记录 · 持续更新
-                </span>
-              </span>
-              <span className="block text-[11px] md:text-[12px] font-bold text-pine mt-1 leading-[1.6]">
-                Binance Agent OS · Arc Microgrants
-              </span>
-              <span className="block text-[11px] md:text-[12px] text-moss mt-0.5 leading-[1.6]">
-                2 个提交项目 · 真部署 · 不是 PPT
-              </span>
-            </span>
-            <span className="hidden md:inline-block font-mono text-[11px] font-bold text-moss group-hover:text-pine-deep transition-colors shrink-0">
-              看记录 →
-            </span>
-          </Link>
-        </div>
+      </div>
 
         {/* ========== 02 最新资源 ========== */}
         <section id="resources" className="scroll-mt-[88px]">
@@ -1079,34 +841,6 @@ export default function HomePage() {
           )}
         </section>
 
-        {/* ========== 03 开源项目 ========== */}
-        {projects.length > 0 && (
-          <section id="projects" className="scroll-mt-[88px] mt-9">
-            <SectionHead
-              index="03"
-              title="开源项目"
-              right={
-                <a
-                  href="https://github.com/xinyuzjj?tab=repositories"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[11px] md:text-[13px] font-bold text-pine-deep whitespace-nowrap"
-                >
-                  查看 GitHub ↗
-                </a>
-              }
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {projects.filter(p => p.featured).map(p => <FeaturedProjectCard key={p.name} p={p} />)}
-            </div>
-            {projects.some(p => !p.featured) && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-3.5 mt-3.5">
-                {projects.filter(p => !p.featured).map(p => <ProjectCard key={p.name} p={p} />)}
-              </div>
-            )}
-            <p className="text-[11px] text-moss mt-2">点卡片直达 GitHub 仓库。</p>
-          </section>
-        )}
       </main>
 
       {/* ========== 页脚 ========== */}
