@@ -126,27 +126,6 @@ function BiliBanner({ site, compact }: { site?: SiteInfo; compact?: boolean }) {
   );
 }
 
-/* ======================== 交易图分析 ======================== */
-
-const CHART_ANALYSES = [
-  {
-    id: 'breakout-ob',
-    tag: '结构反转',
-    title: '放量跌破支撑转阻力 · OB 反转结构',
-    desc: '放量跌破支撑后，原支撑转为上方阻力；价格回测下方 OB 区域后打出反转结构。',
-    image: '/trading/chart-01-breakout-ob.png',
-  },
-  {
-    id: 'sweep-double-bottom',
-    tag: '双底反转',
-    title: '前低扫流动性 · 双底反转',
-    desc: '价格在前低点扫流动性，未形成实体跌破，随后收回并形成双底反转结构。',
-    image: '/trading/chart-02-sweep-double-bottom.png',
-  },
-];
-
-const QQ_GROUP = '607058950';
-
 /* ======================== 页面 ======================== */
 
 export default function VideoPage() {
@@ -267,6 +246,12 @@ export default function VideoPage() {
             <span className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-pine text-white border-2 border-ink shadow-hard-xs whitespace-nowrap">
               交易教学
             </span>
+            <Link
+              href="/chart-analysis"
+              className="px-[7px] md:px-3 py-[7px] md:py-2 rounded-lg bg-white border-2 border-ink shadow-hard-xs whitespace-nowrap hover:bg-pine-light transition-colors"
+            >
+              交易图分析 ↗
+            </Link>
             <a
               href="https://github.com/xinyuzjj"
               target="_blank"
@@ -388,6 +373,19 @@ export default function VideoPage() {
           <div className="mb-8">
             <BiliBanner site={site} />
           </div>
+
+          {/* 交易图分析入口 */}
+          <Link
+            href="/chart-analysis"
+            className="group mb-8 flex items-center justify-between gap-3 bg-white border-2 border-ink rounded-[12px] shadow-hard-sm px-4 py-3.5 md:px-5 hover:shadow-hard transition-all"
+          >
+            <span>
+              <span className="block font-mono text-[10px] font-bold tracking-[1.5px] text-moss">CHART ANALYSIS · 实战图解</span>
+              <span className="block text-[15px] md:text-[16px] font-black mt-0.5">交易图分析</span>
+              <span className="block text-[12px] text-moss mt-0.5">放量跌破支撑转阻力 OB 反转、前低扫流动性双底反转</span>
+            </span>
+            <span className="font-mono text-[11px] font-bold text-pine-deep whitespace-nowrap">进入 →</span>
+          </Link>
 
           <SectionHead
             index="01"
@@ -549,58 +547,6 @@ export default function VideoPage() {
             </section>
           )}
 
-          {/* ========== 交易图分析 ========== */}
-          <section id="chart-analysis" className="mt-12 md:mt-14 scroll-mt-24">
-            <SectionHead
-              index="03"
-              title="交易图分析"
-              right={<span className="text-[11px] md:text-[13px] text-moss whitespace-nowrap">实战图解</span>}
-            />
-            <div className="grid md:grid-cols-2 gap-5 md:gap-6">
-              {CHART_ANALYSES.map((c) => (
-                <a
-                  key={c.id}
-                  href={c.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-white border-2 border-ink rounded-[12px] shadow-hard-sm hover:shadow-hard transition-all duration-150 overflow-hidden flex flex-col"
-                >
-                  <div className="relative aspect-[16/9] bg-ink overflow-hidden border-b-2 border-ink">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={c.image}
-                      alt={c.title}
-                      loading="lazy"
-                      className="w-full h-full object-contain"
-                    />
-                    <span className="absolute top-2.5 left-2.5 font-mono text-[10px] font-bold text-white bg-ink/85 rounded px-2 py-1">
-                      {c.tag}
-                    </span>
-                  </div>
-                  <div className="p-4 md:p-5 flex-1 flex flex-col">
-                    <h3 className="text-[16px] md:text-[18px] font-black leading-[1.4]">{c.title}</h3>
-                    <p className="text-[12.5px] text-moss leading-[1.75] mt-2 flex-1">{c.desc}</p>
-                    <span className="inline-flex items-center gap-1.5 mt-3 text-[12px] font-extrabold text-pine-deep">
-                      查看原图
-                      <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            {/* QQ 群 */}
-            <div className="mt-8 rounded-[12px] bg-white border-2 border-ink shadow-hard-sm p-4 md:p-5 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[1.5px] text-moss">COMMUNITY · 交易交流</p>
-                <p className="text-[15px] md:text-[17px] font-black mt-1">交易交流 QQ 群</p>
-                <p className="text-[12.5px] text-moss mt-1">对交易感兴趣可以进群一起交流学习。</p>
-              </div>
-              <span className="font-mono text-[19px] md:text-[23px] font-black text-pine-deep tracking-[1px]">
-                {QQ_GROUP}
-              </span>
-            </div>
-          </section>
         </main>
 
         {Footer}
