@@ -2,7 +2,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import {
-  Search, Gamepad2, Cloud, HardDrive, Key,
+  Search, Gamepad2, Cloud, Key,
   ChevronDown, ChevronUp, AlertTriangle, X, ImageIcon,
   Calendar, Tag, Globe, ExternalLink,
   ChevronLeft, ChevronRight,
@@ -20,13 +20,11 @@ interface GameResource {
   versionInfo?: string;
   code: string;
   quarkLink: string;
-  baiduLink: string;
   tags: string[];
-  netdisk: { showQuark: boolean; showBaidu: boolean };
+  netdisk: { showQuark: boolean };
   sourceUrl: string;
   sourcePostId?: string;
   sourceQuarkLink?: string;
-  sourceBaiduLink?: string;
   coverImage?: string;
   screenshots?: string[];
   details?: string;
@@ -107,7 +105,7 @@ function getPwd(game: GameResource): string {
       return '';
     }
   };
-  return pick(game.baiduLink) || pick(game.quarkLink);
+  return pick(game.quarkLink);
 }
 
 /* ======================== Components ======================== */
@@ -526,7 +524,6 @@ function GameCard({ game, onClick }: { game: GameResource; onClick: () => void }
   const shotCount = game.screenshots?.length ?? 0;
   const hasShots = shotCount > 0;
   const hasQuark = !!game.quarkLink && game.netdisk?.showQuark !== false;
-  const hasBaidu = !!game.baiduLink && game.netdisk?.showBaidu !== false;
   const { lang, features } = parseDesc(game.desc);
 
   const chips: string[] = [];
@@ -630,21 +627,6 @@ function GameCard({ game, onClick }: { game: GameResource; onClick: () => void }
           ) : (
             <span className="flex-1 inline-flex items-center justify-center rounded-lg border-[1.5px] border-sage bg-paper px-2 py-2.5 text-[12px] font-bold text-moss/60">
               夸克暂无
-            </span>
-          )}
-          {hasBaidu ? (
-            <a
-              href={game.baiduLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border-2 border-ink bg-white text-ink shadow-hard-sm px-2 py-2.5 text-[12px] font-bold transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-hard-xs hover:bg-pine-light"
-            >
-              <HardDrive size={13} /> 百度网盘
-            </a>
-          ) : (
-            <span className="flex-1 inline-flex items-center justify-center rounded-lg border-[1.5px] border-sage bg-paper px-2 py-2.5 text-[12px] font-bold text-moss/60">
-              百度暂无
             </span>
           )}
         </div>
@@ -949,7 +931,7 @@ const DetailModal = ({
           <div className="pt-5 border-t-2 border-ink space-y-4">
             <SectionTitle icon={<Download size={15} />} title="下载资源" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {game.quarkLink ? (
                 <a
                   href={game.quarkLink}
@@ -962,20 +944,6 @@ const DetailModal = ({
               ) : (
                 <span className="inline-flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-sage bg-paper px-5 py-3.5 text-sm font-bold text-moss/60">
                   夸克暂无
-                </span>
-              )}
-              {game.baiduLink ? (
-                <a
-                  href={game.baiduLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ink bg-white text-ink shadow-hard-sm px-5 py-3.5 text-sm font-bold transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-hard-xs hover:bg-pine-light"
-                >
-                  <HardDrive size={17} /> 百度网盘下载
-                </a>
-              ) : (
-                <span className="inline-flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-sage bg-paper px-5 py-3.5 text-sm font-bold text-moss/60">
-                  百度暂无
                 </span>
               )}
             </div>
