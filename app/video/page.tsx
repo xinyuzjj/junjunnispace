@@ -126,6 +126,27 @@ function BiliBanner({ site, compact }: { site?: SiteInfo; compact?: boolean }) {
   );
 }
 
+/* ======================== 交易图分析 ======================== */
+
+const CHART_ANALYSES = [
+  {
+    id: 'breakout-ob',
+    tag: '结构反转',
+    title: '放量跌破支撑转阻力 · OB 反转结构',
+    desc: '放量跌破支撑后，原支撑转为上方阻力；价格回测下方 OB 区域后打出反转结构。',
+    image: '/trading/chart-01-breakout-ob.png',
+  },
+  {
+    id: 'sweep-double-bottom',
+    tag: '双底反转',
+    title: '前低扫流动性 · 双底反转',
+    desc: '价格在前低点扫流动性，未形成实体跌破，随后收回并形成双底反转结构。',
+    image: '/trading/chart-02-sweep-double-bottom.png',
+  },
+];
+
+const QQ_GROUP = '607058950';
+
 /* ======================== 页面 ======================== */
 
 export default function VideoPage() {
@@ -264,7 +285,7 @@ export default function VideoPage() {
   const Footer = (
     <footer className="border-t-2 border-ink bg-white">
       <div className="max-w-[1120px] mx-auto px-4 md:px-6 py-7 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[12px] text-moss">© 2026 峻峻尼分享 · 交易教学</p>
+        <p className="text-[12px] text-moss">© 2026 峻峻尼分享 · 交易教学　|　交易交流 QQ 群 <span className="font-mono font-bold text-pine-deep">607058950</span></p>
         <div className="flex items-center gap-4">
           {site?.bilibili && (
             <a
@@ -527,6 +548,59 @@ export default function VideoPage() {
               </div>
             </section>
           )}
+
+          {/* ========== 交易图分析 ========== */}
+          <section id="chart-analysis" className="mt-12 md:mt-14 scroll-mt-24">
+            <SectionHead
+              index="03"
+              title="交易图分析"
+              right={<span className="text-[11px] md:text-[13px] text-moss whitespace-nowrap">实战图解</span>}
+            />
+            <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+              {CHART_ANALYSES.map((c) => (
+                <a
+                  key={c.id}
+                  href={c.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group bg-white border-2 border-ink rounded-[12px] shadow-hard-sm hover:shadow-hard transition-all duration-150 overflow-hidden flex flex-col"
+                >
+                  <div className="relative aspect-[16/9] bg-ink overflow-hidden border-b-2 border-ink">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={c.image}
+                      alt={c.title}
+                      loading="lazy"
+                      className="w-full h-full object-contain"
+                    />
+                    <span className="absolute top-2.5 left-2.5 font-mono text-[10px] font-bold text-white bg-ink/85 rounded px-2 py-1">
+                      {c.tag}
+                    </span>
+                  </div>
+                  <div className="p-4 md:p-5 flex-1 flex flex-col">
+                    <h3 className="text-[16px] md:text-[18px] font-black leading-[1.4]">{c.title}</h3>
+                    <p className="text-[12.5px] text-moss leading-[1.75] mt-2 flex-1">{c.desc}</p>
+                    <span className="inline-flex items-center gap-1.5 mt-3 text-[12px] font-extrabold text-pine-deep">
+                      查看原图
+                      <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {/* QQ 群 */}
+            <div className="mt-8 rounded-[12px] bg-white border-2 border-ink shadow-hard-sm p-4 md:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] font-bold tracking-[1.5px] text-moss">COMMUNITY · 交易交流</p>
+                <p className="text-[15px] md:text-[17px] font-black mt-1">交易交流 QQ 群</p>
+                <p className="text-[12.5px] text-moss mt-1">对交易感兴趣可以进群一起交流学习。</p>
+              </div>
+              <span className="font-mono text-[19px] md:text-[23px] font-black text-pine-deep tracking-[1px]">
+                {QQ_GROUP}
+              </span>
+            </div>
+          </section>
         </main>
 
         {Footer}
