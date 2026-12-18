@@ -2,7 +2,17 @@ import Link from "next/link";
 
 /* ======================== 交易图分析 ======================== */
 
-const CHART_ANALYSES = [
+type ChartAnalysis = {
+  id: string;
+  tag: string;
+  title: string;
+  desc: string;
+  image: string;
+  file?: string;
+  fileLabel?: string;
+};
+
+const CHART_ANALYSES: ChartAnalysis[] = [
   {
     id: "breakout-ob",
     tag: "结构反转",
@@ -16,6 +26,43 @@ const CHART_ANALYSES = [
     title: "前低扫流动性 · 双底反转",
     desc: "价格在前低点扫流动性，未形成实体跌破，随后收回并形成双底反转结构。",
     image: "/trading/chart-02-sweep-double-bottom.png",
+  },
+  {
+    id: "one-way-uptrend-macd",
+    tag: "单边趋势",
+    title: "完全的单边上涨，站上了周开盘",
+    desc: "完全的单边上涨，站上了周开盘，尝试做空得等 MACD 聚合之后形成金叉之后的第一个死叉。",
+    image: "/trading/chart-03-one-way-uptrend-macd.png",
+  },
+  {
+    id: "crt-weak-reversal",
+    tag: "CRT 反转",
+    title: "CRT 弱反转",
+    desc: "影线扫下方最低点再收上去，形成 CRT 弱反转结构。",
+    image: "/trading/chart-04-crt-weak-reversal.png",
+  },
+  {
+    id: "opensourcefractal-indicator",
+    tag: "分型模型",
+    title: "openSourceFractal 分型模型指标",
+    desc: "openSourceFractal 分型模型指标：BTCUSDT.P 盘面示例，灰色供给区、C2 / C4 摆动点与 +CISD 标记。",
+    image: "/trading/chart-05-opensourcefractal-indicator.png",
+    file: "/trading/openSourceFractal-zh.txt",
+    fileLabel: "下载分型模型指标源码（Pine Script）",
+  },
+  {
+    id: "opensourcefractal-eth",
+    tag: "分型模型",
+    title: "分型模型情况 · ETHUSDT.P",
+    desc: "分型模型情况：15m–4H 周期下的空单止盈点、二次进场、C3 进场与 C4 延续。",
+    image: "/trading/chart-06-opensourcefractal-eth.png",
+  },
+  {
+    id: "uptrend-followup",
+    tag: "图一后续",
+    title: "图一的后续：MACD 死叉",
+    desc: "图一的后续：高位见顶后 MACD 形成死叉，行情随后回落。",
+    image: "/trading/chart-07-uptrend-followup-death-cross.png",
   },
 ];
 
@@ -114,16 +161,28 @@ export default function ChartAnalysisPage() {
                 />
               </a>
 
-              <div className="px-4 md:px-5 py-3 flex items-center justify-between gap-3">
+              <div className="px-4 md:px-5 py-3 flex items-center justify-between gap-3 flex-wrap">
                 <span className="text-[11px] text-moss">点击图片查看原图</span>
-                <a
-                  href={c.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-pine-deep hover:underline"
-                >
-                  打开分析图 ↗
-                </a>
+                <div className="flex items-center gap-4">
+                  {c.file && (
+                    <a
+                      href={c.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-pine-deep hover:underline"
+                    >
+                      {c.fileLabel || "下载指标源码"} ↓
+                    </a>
+                  )}
+                  <a
+                    href={c.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-pine-deep hover:underline"
+                  >
+                    打开分析图 ↗
+                  </a>
+                </div>
               </div>
             </article>
           ))}
