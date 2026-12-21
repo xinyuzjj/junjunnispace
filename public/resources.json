@@ -1,5 +1,70 @@
 [
   {
+    "id": "89",
+    "title": "SnowAir 轻雪 v0.1.34 Lite 截图/录屏/OCR 效率工具",
+    "desc": "开源轻量化效率工具：区域/滚动长截图、屏幕录制、演示画布、贴图贴屏、OCR 识别与翻译、剪切板历史、图片编辑等；全局热键（F1 截图 / F2 录屏 / Alt+V 剪切板 / Alt+C 翻译）与托盘常驻。当前为 Lite 版（Apache-2.0），另有功能更完整的专业版。已打包：Windows（SnowAir-Lite.exe）。",
+    "quarkLink": "https://pan.quark.cn/s/0ce4edc7dd65",
+    "tags": [
+      "github",
+      "效率工具",
+      "截图",
+      "录屏",
+      "OCR",
+      "Windows",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1zZlr7RKmSSiJA4qwFsvdmQ?pwd=pvd5"
+  },
+  {
+    "id": "90",
+    "title": "Argus v0.9.1 现代 Windows 任务管理器",
+    "desc": "Rust + GPUI Kit 打造的现代 Windows 任务管理器：进程树 / 搜索 / 结束进程树、CPU 温度与功耗、磁盘 SMART、历史回溯（默认 30 天）、文件占用与端口连接、服务与启动项、托盘与任务栏监控，可替换系统任务管理器；支持 x64 / ARM64。已打包：Windows x64 / ARM64 安装版与免安装版。",
+    "quarkLink": "https://pan.quark.cn/s/dc88037a6ddd",
+    "tags": [
+      "github",
+      "任务管理器",
+      "系统工具",
+      "Windows",
+      "Rust",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/12cWkQwjvRJAbs6nSdgLPLA?pwd=wuo6"
+  },
+  {
+    "id": "91",
+    "title": "maiyulao-cad v11.7.0 开源 CAD 引擎（算量/MCP）",
+    "desc": "开源 CAD 引擎与算量工具：DWG/DXF 读取、2D 语义房间算量、0 层炸开符号计数、天正 TCH_DIMENSION2 解码、MCP 服务与 CLI，支持 Windows / macOS / Linux / Android。已打包：Windows 安装包（含 Win7 版）、macOS / Linux / Android 压缩包、Python wheel（Win/macOS/Linux）、MCPB 插件包与源码包。",
+    "quarkLink": "https://pan.quark.cn/s/a0631b968cad",
+    "tags": [
+      "github",
+      "CAD",
+      "算量",
+      "MCP",
+      "PC",
+      "Mac",
+      "Linux",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1u28dngHeiPP2_7CyG_rUqg?pwd=y44a"
+  },
+  {
+    "id": "92",
+    "title": "Disc Image Studio v1.8.0 光盘镜像刻录设计工具",
+    "desc": "开源的 CD/DVD/蓝光光盘镜像与刻录工具：盘面设计（RGBK 彩色绘图仍为实验功能）、CD-R/CD-RW/DVD/BD 流式刻录、WAV/CUE 与 ISO 导出；支持 Windows 桌面版（内置 .NET，x64 / ARM64 免安装）及 Linux / macOS 命令行版。已打包：Windows x64、Windows ARM64、Linux / macOS CLI（x64 / ARM64）。",
+    "quarkLink": "https://pan.quark.cn/s/300b78ca6db7",
+    "tags": [
+      "github",
+      "光盘",
+      "刻录",
+      "ISO",
+      "Windows",
+      "Linux",
+      "Mac",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1LwdaSy2f8EQb-LklZVCc4g?pwd=wg3d"
+  },
+  {
     "id": "87",
     "title": "每天拥有一款高质量开源项目-第八十九期：Mister Download Manager",
     "desc": "纯 Rust 写的开源下载管理器，IDM 替代品：浏览器扩展接管下载、多线程加速，支持 YouTube / m3u8 / 磁力 / BT 与 Debrid 直链，Windows / macOS / Linux 全平台，v0.5.2 含安装版与免安装版",
