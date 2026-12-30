@@ -1,5 +1,103 @@
 [
   {
+    "id": "93",
+    "title": "Horizon v2.1.0 AI 个人新闻雷达",
+    "desc": "用 AI 构建你专属的新闻雷达：聚合多类信息源，按 Profile 打分、筛选、去重与摘要，生成每日中英文简报；支持 Markdown / GitHub Pages / 邮件 / 微信 / Webhook 推送，可选 Gemini、DeepSeek、Ollama 等模型，带 MCP 工具与 Agent Skill。需要 Python 3.11.5+。来源已打包：v2.1.0 完整源码 zip。",
+    "quarkLink": "https://pan.quark.cn/s/719848996c87",
+    "tags": [
+      "github",
+      "AI",
+      "新闻雷达",
+      "RSS",
+      "PC",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1r2pPZZwoQuVkgQJ6fm5GAA?pwd=7vts"
+  },
+  {
+    "id": "94",
+    "title": "MengTo Agent Skills 开源 Agent 技能库",
+    "desc": "DesignCode 作者 MengTo 开源的一套 Agent Skills（SKILL.md）合集：涵盖网页设计、Three.js 3D 场景与交互、游戏开发（Boss、VFX、角色绑定、像素游戏着色器）、UI 动效、视频教程与工程工作流等，每个技能带可直接执行的工作流与示例，可交给 Codex / Claude Code / Cursor 使用。来源已打包：main 分支完整源码 zip。",
+    "quarkLink": "https://pan.quark.cn/s/0c90c7426232",
+    "tags": [
+      "github",
+      "AI",
+      "Agent Skills",
+      "3D",
+      "游戏开发",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1ubMielaXwlTI8_hncpATGg?pwd=clxa"
+  },
+  {
+    "id": "95",
+    "title": "DeskDive v0.5.2 AI 桌面控制 MCP（Rust）",
+    "desc": "给任何 AI 模型 / coding agent 一双原生桌面眼睛和手的 Rust 工具：单个二进制 <25MB，点击 / 输入 / 截图 / 悬浮标注 / 本机 Confirm 安全门与物理输入暂停，stdio MCP 可接入 Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot 等 6 种 agent，支持 Windows / macOS / Linux。已打包：Windows x64、macOS ARM64 / Intel、Linux x64 / ARM64 压缩包。",
+    "quarkLink": "https://pan.quark.cn/s/025a93504a00",
+    "tags": [
+      "github",
+      "MCP",
+      "AI",
+      "桌面控制",
+      "Rust",
+      "PC",
+      "Mac",
+      "Linux",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/12auNboEuJK6CWGN4dOGcRg?pwd=7mu9"
+  },
+  {
+    "id": "96",
+    "title": "smooth v0.7.1 Windows 11 桌面 Shell",
+    "desc": "用 Rust 写的 Windows 11 桌面外壳：玻璃岛屿浮动任务栏、可展开胶囊（媒体 / 计时器 / 剪贴板 / 通知 / 日历 / 待办）、开始菜单、搜索、Alt+Tab、快捷设置、AI 计划额度监控与多语言界面；不注入系统、无遥测，退出或崩溃会自动恢复原任务栏。需要 Windows 11。已打包：smooth.exe（x64）、smooth-arm64.exe。",
+    "quarkLink": "https://pan.quark.cn/s/f2f28b3934a9",
+    "tags": [
+      "github",
+      "Windows",
+      "桌面美化",
+      "任务栏",
+      "Rust",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1i_IEATOSxrfnhXfentJKJQ?pwd=rb7d"
+  },
+  {
+    "id": "97",
+    "title": "ViewRS v0.2.37 极简 GPU 加速图片查看器",
+    "desc": "Rust + GPUI 写的原生跨平台图片查看器：约 7MB 安装包、低内存占用，支持 JPG/PNG/WebP/GIF/BMP/TIFF/SVG/JXL/AVIF 与相机 RAW 内嵌预览、超长图与亿级像素、缩略图栏、EXIF/GPS/AI 生成参数、系统原生 OCR、轻量裁剪、批量转码与批量打印。已打包：Windows 安装版 / MSI / zip、macOS ARM64 / Intel dmg 与 tar.gz、Linux deb / tar.gz。",
+    "quarkLink": "https://pan.quark.cn/s/9a92d95f60a3",
+    "tags": [
+      "github",
+      "图片",
+      "看图工具",
+      "Rust",
+      "Windows",
+      "Mac",
+      "Linux",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1jE3DFDIbEPhhlXB7EKLuNA?pwd=6im5"
+  },
+  {
+    "id": "98",
+    "title": "Tern v1.0.7 Rust 原生终端工作区（终端 + 编辑器 + AI）",
+    "desc": "为厌倦 Electron 的人做的 Rust 原生终端工作区：会话 daemon 让窗格在关窗 / 重启后恢复，桌面 / 手机 / 浏览器多端连接同一会话；原生渲染 Mermaid、数学公式、diff 与网页，kitty 兼容终端核心，内置 git 客户端、编辑器、文件预览与 AI 聊天块（omp / Claude Code / Codex 等），支持 Luau 插件与多语言 SDK。已打包：Windows x64 安装版与 zip、macOS ARM64 / Intel dmg、Linux x64 tar.gz（其他平台包见 GitHub Releases）。",
+    "quarkLink": "https://pan.quark.cn/s/29f965599d3f",
+    "tags": [
+      "github",
+      "终端",
+      "Terminal",
+      "Rust",
+      "AI",
+      "Windows",
+      "Mac",
+      "Linux",
+      "开源"
+    ],
+    "baiduLink": "https://pan.baidu.com/s/1l4QUBSnVwrQmwYGvTStP6w?pwd=m41h"
+  },
+  {
     "id": "89",
     "title": "SnowAir 轻雪 v0.1.34 Lite 截图/录屏/OCR 效率工具",
     "desc": "开源轻量化效率工具：区域/滚动长截图、屏幕录制、演示画布、贴图贴屏、OCR 识别与翻译、剪切板历史、图片编辑等；全局热键（F1 截图 / F2 录屏 / Alt+V 剪切板 / Alt+C 翻译）与托盘常驻。当前为 Lite 版（Apache-2.0），另有功能更完整的专业版。已打包：Windows（SnowAir-Lite.exe）。",
